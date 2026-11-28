@@ -76,7 +76,11 @@ results
 agreeR is under development and should be considered experimental software as a result. Although the methods included in the package have been checked against the source literature outlined below, the package has been developed for my own research workflows and may contain implementation errors. Any use of the package should include independently verifying that the methods and results are appropriate for their application and consistent with the relevant source literature.
 
 ## AI Disclosure
-I use generative AI (Mistral Large 4, Mistral AI) as an agentic coding tool during package development. I develop the underlying statistical approach and initial implementation based on the references below before using these tools to assist with code refinement, debugging, and documentation. AI-generated suggestions are reviewed and tested before incorporation into the package.
+Generative AI (Mistral Large 4, Mistral AI) is used as an agentic coding assistant during the development and maintenance of 'agreeR'.
+
+I develop the underlying statistical approaches and initial implementations independently, guided by the methodological literature cited below. Generative AI was subsequently used to assist with code refinement, debugging, and documentation. AI-generated suggestions are critically reviewed, tested, and revised before incorporation into the package. 
+
+I retain responsibility for the statistical methods, their implementation, the correctness of the software, and implementation of its outputs.
 
 ## References
 ### Limits of agreement
