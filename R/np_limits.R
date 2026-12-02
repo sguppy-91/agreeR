@@ -73,10 +73,12 @@ centile_loa <- function(
       type = 7
     )
 
+    # quantile() returns named values; strip the names so they are not
+    # spliced into the metric labels by c()
     c(
       "Median bias" = bias,
-      "Lower LOA" = lower,
-      "Upper LOA" = upper
+      "Lower LOA" = unname(lower),
+      "Upper LOA" = unname(upper)
     )
   }
 
