@@ -24,7 +24,7 @@
 #' @return A tibble with one row per estimate (median bias, lower LOA, upper LOA) giving the point estimate and its confidence interval.
 #'
 #' @references
-#' Bland, J. M., & Altman, D. G. (1999). Measuring agreement in method comparison studies. Statistical Methods in Medical Research, 8(2), 135–160.
+#' Bland, J. M., & Altman, D. G. (1999). Measuring agreement in method comparison studies. *Statistical Methods in Medical Research*, *8*(2), 135–160.
 #'
 #' @seealso [ba_loa()] for Bland-Altman 95% limits of agreement; [olp()] for ordinary least products regression; [equiv_test()] for two one-sided tests of equivalence.
 #'
