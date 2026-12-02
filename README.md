@@ -8,7 +8,7 @@ The package was developed to reduce the need to repeatedly write custom code for
 
 ## Current Functionality
 agreeR provides a reproducible workflow for:
-- Limits of agreement
+- Limits of agreement (parametric and non-parametric centile)
 - Ordinary least products regression
 - Equivalence tests
 - Bootstrap confidence intervals (both percentile & bias corrected and accelerated)
@@ -47,6 +47,18 @@ results <- ba_loa(
 
 results
 
+# Non-parametric centile limits of agreement (median bias with 2.5th/97.5th percentile LOAs) with bias corrected and accelerated 95% confidence intervals.
+
+set.seed(123)
+results <- centile_loa(
+data = data,
+reference = "force_plate",
+comparison = "smartphone",
+R = 2000
+)
+
+results
+
 # Ordinary least products regression with bias corrected and accelerated 95% confidence intervals
 set.seed(123)
 results <- olp(
@@ -76,12 +88,16 @@ results
 agreeR is under development and should be considered experimental software as a result. Although the methods included in the package have been checked against the source literature outlined below, the package has been developed for my own research workflows and may contain implementation errors. Any use of the package should include independently verifying that the methods and results are appropriate for their application and consistent with the relevant source literature.
 
 ## AI Disclosure
-I use generative AI (Mistral Large 4, Mistral AI) as an agentic coding tool during package development. I develop the underlying statistical approach and initial implementation based on the references below before using these tools to assist with code refinement, debugging, and documentation. AI-generated suggestions are reviewed and tested before incorporation into the package.
+Generative AI (Mistral Large 4, Mistral AI) is used as an agentic coding assistant during the development and maintenance of 'agreeR'.
+
+I develop the underlying statistical approaches and initial implementations independently, guided by the methodological literature cited below. Generative AI was subsequently used to assist with code refinement, debugging, and documentation. AI-generated suggestions are critically reviewed, tested, and revised before incorporation into the package. 
+
+I retain responsibility for the statistical methods, their implementation, the correctness of the software, and implementation of its outputs.
 
 ## References
 ### Limits of agreement
 - Bland, J. M., & Altman, D. G. (1986). Statistical methods for assessing agreement between two methods of clinical measurement. _Lancet_, _327_(8476), 307-310
-- Bland, J. M., & Altman, D. G. (2007). Agreement between methods of measurement with multiple observations per individual. _Journal of Biopharmaceutical Statistics_, _17_(4), 571-582.
+- Bland, J. M., & Altman, D. G. (1999). Measuring agreement in method comparison studies. _Statistical Methods in Medical Research_, _8_(2), 135-160.
 
 ### Ordinary least products regression
 - Ludbrook, J. (1997). Comparing methods of measurement. _Clinical and Experimental Pharmacology and Physiology_, _24_(2), 193-203.
