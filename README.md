@@ -1,6 +1,7 @@
 # agreeR: Agreement analyses for method comparison studies
 
 [![R-CMD-check](https://github.com/sguppy-91/agreeR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/sguppy-91/agreeR/actions/workflows/R-CMD-check.yaml)
+[![DOI](https://doi.org/10.5281/zenodo.24749646)](https://doi.org/10.5281/zenodo.24749646)
 
 agreeR is a personal R package that automates the statistical workflows I commonly use during my research investigating measurement validity in sport and exercise science.
 
