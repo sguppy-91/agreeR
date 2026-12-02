@@ -8,7 +8,7 @@ The package was developed to reduce the need to repeatedly write custom code for
 
 ## Current Functionality
 agreeR provides a reproducible workflow for:
-- Limits of agreement
+- Limits of agreement (parametric and non-parametric centile)
 - Ordinary least products regression
 - Equivalence tests
 - Bootstrap confidence intervals (both percentile & bias corrected and accelerated)
@@ -43,6 +43,18 @@ results <- ba_loa(
   reference = "force_plate",
   comparison = "smartphone",
   R = 2000
+)
+
+results
+
+# Non-parametric centile limits of agreement (median bias with 2.5th/97.5th percentile LOAs) with bias corrected and accelerated 95% confidence intervals.
+
+set.seed(123)
+results <- centile_loa(
+data = data,
+reference = "force_plate",
+comparison = "smartphone",
+R = 2000
 )
 
 results
