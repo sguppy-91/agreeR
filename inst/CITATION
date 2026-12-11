@@ -16,7 +16,7 @@ bibentry(
   year = 2026,
   note = paste("R package version", ver),
   url = "https://github.com/sguppy-91/agreeR",
-  doi = "10.5281/zenodo.25079053",
+  doi = "10.5281/zenodo.24749645",
   key = "Guppy2026agreeR"
 )
 
