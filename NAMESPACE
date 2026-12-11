@@ -3,4 +3,5 @@
 export(ba_loa)
 export(centile_loa)
 export(equiv_test)
+export(mape)
 export(olp)

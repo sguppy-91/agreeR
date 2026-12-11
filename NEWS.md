@@ -1,5 +1,10 @@
 # agreeR (development version)
 
+# agreeR 0.3.0 (2026-12-11)
+- New `mape()` function: calculates mean absolute percentage error with bootstrap confidence intervals
+- Added testthat tests for `mape()` covering output structure, point estimate, confidence-level handling, interval types, `na_rm` behaviour, and argument validation
+- README updated with the new functionality and a `mape()` example
+
 # agreeR 0.2.0 (2026-12-02)
 
 - New `centile_loa()` function: non-parametric centile limits of agreement, returning the median bias and empirical centile limits of agreement (2.5th/97.5th percentiles of the paired differences at the default `conf = 0.95`) with bootstrap confidence intervals (`R = 2000` replicates by default).
@@ -9,7 +14,7 @@
 - README updated with the new functionality and a `centile_loa()` example.
 
 
-# agreeR 0.1.0
+# agreeR 0.1.0 (2026-11-13)
 
 * Initial public release.
 * `ba_loa()`: Bland-Altman mean bias and 95% limits of agreement with bootstrap confidence intervals (`boot`).
