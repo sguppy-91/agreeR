@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software in your research, please cite it as below."
 type: software
 title: "agreeR: Agreement Analysis for Method Comparison Studies"
-version: 0.2.0
-date-released: 2026-12-02
+version: 0.3.0
+date-released: 2026-12-11
 doi: 10.5281/zenodo.24749646
 authors:
   - family-names: Guppy
