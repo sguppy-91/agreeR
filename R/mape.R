@@ -1,0 +1,60 @@
+#' Mean Absolute Percentage Error
+#'
+#' Computes the mean absolute percentage error between two measurements
+#' along with 95% confidence intervals
+#'
+#' @param data A data frame containing the paired measurements from both methods.
+#' @param reference Character string naming the column with the reference method measurements.
+#' @param comparison Character string naming the column with the comparison method measurements
+#' @param conf Confidence level of the bootstrap confidence intervals.
+#' @param R Number of bootstrap replicates passed to [boot::boot()].
+#' @param na_rm Logical. If `TRUE`, rows with missing values are dropped before analysis.
+#' @param ci_type Type of bootstrap confidence interval: `"perc"` (percentile) or `"bca"` (bias corrected and accelerated; the default), passed to [boot::boot.ci()].
+#'
+#' @return A tibble with one row of estimates (MAPE, lower CI, upper CI) giving the point estimate and its confidence interval.
+#'
+
+mape <- function(
+  data,
+  reference,
+  comparison,
+  conf = 0.95,
+  R = 2000,
+  na_rm = TRUE,
+  ci_type = c("bca", "perc")
+) {
+  df <- tidyr::tibble(
+    reference = data[[reference]],
+    comparison = data[[comparison]]
+  )
+
+  if (na_rm) {
+    df <- tidyr::drop_na(df)
+  }
+
+  ci_type <- match.arg(ci_type)
+  # boot.ci names its result component "percent" for type = "perc"
+  ci_component <- switch(ci_type, perc = "percent", bca = "bca")
+
+  stat <- function(d, i) {
+    c(
+      "MAPE" = mean(abs((d$reference[i] - d$comparison[i]) / d$reference[i])) *
+        100
+    )
+  }
+
+  boot_out <- boot::boot(df, statistic = stat, R = R)
+
+  purrr::map(seq_along(boot_out$t0), \(i) {
+    b <- boot::boot.ci(boot_out, type = ci_type, conf = conf, index = i)[[
+      ci_component
+    ]][4:5]
+    tidyr::tibble(
+      parameter = names(boot_out$t0)[[i]],
+      estimate = unname(boot_out$t0)[[i]],
+      lower_ci = b[1],
+      upper_ci = b[2]
+    )
+  }) |>
+    purrr::list_rbind()
+}
