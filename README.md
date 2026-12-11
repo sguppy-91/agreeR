@@ -123,9 +123,9 @@ I retain responsibility for the statistical methods, their implementation, and t
 - Lakens, D. (2017). Equivalence tests: A practical primer for t tests, correlations, and meta-analyses. _Social Psychological and Personality Science_, _8_(4), 355-362.
 
 ### Mean absolute percentage error
-- Kim, S., & Kim, H. (2016). A new metric of absolute percentage rror for intermittent demands forecasts. _International Journal of Forecasting_, _32_, 669-679
+- Kim, S., & Kim, H. (2016). A new metric of absolute percentage error for intermittent demands forecasts. _International Journal of Forecasting_, _32_, 669-679
 - Warneke, K., Siegel, S. D., Afonso, J., & Wallot, S. (2025). What the mean absolute percentage error (MAPE) should adopt from Bland-Altman analysis. _German Journal of Exercise and Sport Research_, _Epub ahead of print_.
 
 ### Bootstrap resampling
 - Davison, A. C., & Hinkley, D. (1997). _Bootstrap methods and their application_. Cambridge University Press
--  Efron, B., & Hastie, T. (2016). Bootstrap confidence intervals. In _Computer Age Statistical Inference: Algorithms, evidence, and data science_ (1st ed., pp. 181-207). Cambridge University Press
+- Efron, B., & Hastie, T. (2016). Bootstrap confidence intervals. In _Computer Age Statistical Inference: Algorithms, evidence, and data science_ (1st ed., pp. 181-207). Cambridge University Press

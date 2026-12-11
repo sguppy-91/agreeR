@@ -3,6 +3,12 @@
 #' Computes the mean absolute percentage error between two measurements
 #' along with bootstrap confidence intervals
 #'
+#' @details
+#' MAPE divides by the reference value, so it is undefined when any reference
+#' measurement is zero; `mape()` stops with an error in that case. Pairs with
+#' missing values are dropped when `na_rm = TRUE`; with `na_rm = FALSE`,
+#' missing values raise an error because the estimate would otherwise be `NA`.
+#'
 #' @param data A data frame containing the paired measurements from both methods.
 #' @param reference Character string naming the column with the reference method measurements.
 #' @param comparison Character string naming the column with the comparison method measurements
@@ -36,6 +42,17 @@ mape <- function(
 
   if (na_rm) {
     df <- tidyr::drop_na(df)
+  }
+
+  if (!na_rm && anyNA(df)) {
+    stop(
+      "Missing values are present with `na_rm = FALSE`. ",
+      "Set `na_rm = TRUE` to drop incomplete pairs before analysis."
+    )
+  }
+
+  if (any(df$reference == 0)) {
+    stop("MAPE is undefined when a reference value is zero.")
   }
 
   ci_type <- match.arg(ci_type)

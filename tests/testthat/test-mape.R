@@ -66,3 +66,35 @@ test_that("mape with na_rm = FALSE matches on complete data", {
 test_that("mape rejects an invalid ci_type", {
   expect_error(mape(dat, reference = "a", comparison = "b", ci_type = "bogus"))
 })
+
+test_that("mape errors on a zero reference value", {
+  dat_zero <- dat
+  dat_zero$a[1] <- 0
+
+  expect_error(
+    mape(dat_zero, reference = "a", comparison = "b", R = 100),
+    "zero"
+  )
+})
+
+test_that("mape errors on missing values when na_rm = FALSE", {
+  dat_na <- dat
+  dat_na$a[1] <- NA
+
+  expect_error(
+    mape(dat_na, reference = "a", comparison = "b", na_rm = FALSE, R = 100),
+    "na_rm"
+  )
+})
+
+test_that("mape drops an incomplete pair before the zero-reference check", {
+  dat_mixed <- dat
+  dat_mixed$a[1] <- 0
+  dat_mixed$b[1] <- NA
+
+  res <- mape(dat_mixed, reference = "a", comparison = "b", R = 500)
+  expect_equal(
+    res$estimate,
+    mean(abs((dat_mixed$a[-1] - dat_mixed$b[-1]) / dat_mixed$a[-1])) * 100
+  )
+})
