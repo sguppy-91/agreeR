@@ -1,7 +1,7 @@
 #' Mean Absolute Percentage Error
 #'
 #' Computes the mean absolute percentage error between two measurements
-#' along with 95% confidence intervals
+#' along with bootstrap confidence intervals
 #'
 #' @param data A data frame containing the paired measurements from both methods.
 #' @param reference Character string naming the column with the reference method measurements.

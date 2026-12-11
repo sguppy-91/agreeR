@@ -34,7 +34,7 @@ A tibble with one row of estimates (MAPE, lower CI, upper CI) giving the point e
 }
 \description{
 Computes the mean absolute percentage error between two measurements
-along with 95\% confidence intervals
+along with bootstrap confidence intervals
 }
 \references{
 Kim, S., & Kim, H. (2016). A new metric of absolute percentage error for intermittent demand forecasts. \emph{International Journal of Forecasting}, \emph{32}, 669-679
