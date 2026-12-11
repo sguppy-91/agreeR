@@ -13,6 +13,12 @@
 #'
 #' @return A tibble with one row of estimates (MAPE, lower CI, upper CI) giving the point estimate and its confidence interval.
 #'
+#' @references
+#' Kim, S., & Kim, H. (2016). A new metric of absolute percentage error for intermittent demand forecasts. _International Journal of Forecasting_, _32_, 669-679
+#'
+#' Warneke, K., Siegel, S. D., Afonso, J., & Wallot, S. (2025). What the mean absolute percentage error (MAPE) should adopt from Bland-Altman analyses. _German Journal of Exercise and Sport Research_, _Epub ahead of print_
+#'
+#' @export
 
 mape <- function(
   data,
