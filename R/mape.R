@@ -8,6 +8,8 @@
 #' measurement is zero; `mape()` stops with an error in that case. Pairs with
 #' missing values are dropped when `na_rm = TRUE`; with `na_rm = FALSE`,
 #' missing values raise an error because the estimate would otherwise be `NA`.
+#' If no complete pairs remain after missing-value handling, `mape()` stops
+#' with an error.
 #'
 #' @param data A data frame containing the paired measurements from both methods.
 #' @param reference Character string naming the column with the reference method measurements.
@@ -42,6 +44,10 @@ mape <- function(
 
   if (na_rm) {
     df <- tidyr::drop_na(df)
+  }
+
+  if (nrow(df) == 0) {
+    stop("No complete pairs of measurements available.")
   }
 
   if (!na_rm && anyNA(df)) {

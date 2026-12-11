@@ -41,6 +41,8 @@ MAPE divides by the reference value, so it is undefined when any reference
 measurement is zero; \code{mape()} stops with an error in that case. Pairs with
 missing values are dropped when \code{na_rm = TRUE}; with \code{na_rm = FALSE},
 missing values raise an error because the estimate would otherwise be \code{NA}.
+If no complete pairs remain after missing-value handling, \code{mape()} stops
+with an error.
 }
 \references{
 Kim, S., & Kim, H. (2016). A new metric of absolute percentage error for intermittent demand forecasts. \emph{International Journal of Forecasting}, \emph{32}, 669-679

@@ -87,6 +87,16 @@ test_that("mape errors on missing values when na_rm = FALSE", {
   )
 })
 
+test_that("mape errors when no complete pairs remain", {
+  dat_all_na <- dat
+  dat_all_na$a <- NA_real_
+
+  expect_error(
+    mape(dat_all_na, reference = "a", comparison = "b", R = 100),
+    "No complete pairs"
+  )
+})
+
 test_that("mape drops an incomplete pair before the zero-reference check", {
   dat_mixed <- dat
   dat_mixed$a[1] <- 0
