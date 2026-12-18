@@ -27,8 +27,8 @@
 #' @param data A dataframe containing the paired measurements from both methods.
 #' @param reference Character string naming the column with the reference method measurements.
 #' @param comparison Character string naming the column with the comparison method measurements.
-#' @param lower Numeric. Lower equivalence bound for the mean difference, in the units of measurement.
-#' @param upper Numeric. Upper equivalence bound for the mean difference, in the units of measurement.
+#' @param lower Numeric. Lower equivalence bound for the mean difference, in the units of measurement. Must be a single finite numeric value.
+#' @param upper Numeric. Upper equivalence bound for the mean difference, in the units of measurement. Must be a single finite numeric value.
 #' @param conf Confidence level of the bootstrap confidence interval. Defaults to 0.90.
 #' @param R Number of bootstrap replicates passed to [boot::boot()].
 #' @param ci_type Character. Type of bootstrap confidence interval: `"bca"` (default) or `"perc"`.
@@ -98,6 +98,17 @@ equiv_test <- function(
   # checks
   if (na_rm) {
     df <- tidyr::drop_na(df)
+  }
+
+  if (
+    length(lower) != 1L ||
+      length(upper) != 1L ||
+      !is.numeric(lower) ||
+      !is.numeric(upper) ||
+      !is.finite(lower) ||
+      !is.finite(upper)
+  ) {
+    stop("`lower` and `upper` must both be a single finite numeric value.")
   }
 
   if (lower >= upper) {

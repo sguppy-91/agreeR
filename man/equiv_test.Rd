@@ -23,9 +23,9 @@ equiv_test(
 
 \item{comparison}{Character string naming the column with the comparison method measurements.}
 
-\item{lower}{Numeric. Lower equivalence bound for the mean difference, in the units of measurement.}
+\item{lower}{Numeric. Lower equivalence bound for the mean difference, in the units of measurement. Must be a single finite numeric value.}
 
-\item{upper}{Numeric. Upper equivalence bound for the mean difference, in the units of measurement.}
+\item{upper}{Numeric. Upper equivalence bound for the mean difference, in the units of measurement. Must be a single finite numeric value.}
 
 \item{conf}{Confidence level of the bootstrap confidence interval. Defaults to 0.90.}
 

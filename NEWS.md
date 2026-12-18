@@ -1,5 +1,13 @@
 # agreeR (development version)
 
+# agreeR 0.3.1 (2026-12-18)
+- `equiv_test()` now validates the equivalence bounds: non-numeric, non-finite, or length > 1 `lower`/`upper` values raise an informative error. Previously, character bounds silently coerced the confidence-interval comparison to string comparison (potentially wrong `equivalent` result), and `NA`/`Inf` bounds crashed cryptically
+- Added testthat tests covering the new `equiv_test()` bounds validation
+- `olp()` documentation now notes that the slope is a ratio of standard deviations and therefore always positive, so results are only meaningful when the two methods are positively associated
+- `DESCRIPTION` now requires purrr (>= 1.0.0) for `list_rbind()`
+- README AI disclosure updated to include Mistral 5 Flash
+- Documentation regenerated with roxygen2 8.1.2; fixed citation italics rendering in the `centile_loa()` reference
+
 # agreeR 0.3.0 (2026-12-11)
 - New `mape()` function: calculates mean absolute percentage error with bootstrap confidence intervals
 - Added testthat tests for `mape()` covering output structure, point estimate, confidence-level handling, interval types, `na_rm` behaviour, and argument validation
