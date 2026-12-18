@@ -36,3 +36,22 @@ test_that("equiv_test validates bounds and ci_type", {
     equiv_test(dat, reference = "a", comparison = "b", lower = -1, upper = 1, ci_type = "bogus")
   )
 })
+
+test_that("equiv_test rejects invalid equivalence bounds", {
+  expect_error(
+    equiv_test(dat, reference = "a", comparison = "b", lower = "-1", upper = 1, R = 100),
+    "must both be a single finite numeric value"
+  )
+  expect_error(
+    equiv_test(dat, reference = "a", comparison = "b", lower = NA, upper = 1, R = 100),
+    "must both be a single finite numeric value"
+  )
+  expect_error(
+    equiv_test(dat, reference = "a", comparison = "b", lower = -Inf, upper = 1, R = 100),
+    "must both be a single finite numeric value"
+  )
+  expect_error(
+    equiv_test(dat, reference = "a", comparison = "b", lower = c(-1, -0.5), upper = 1, R = 100),
+    "must both be a single finite numeric value"
+  )
+})
