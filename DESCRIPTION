@@ -18,7 +18,7 @@ Encoding: UTF-8
 Depends: R (>= 4.1)
 Imports:
     boot,
-    purrr,
+    purrr (>= 1.0.0),
     tidyr,
     tibble
 Roxygen: list(markdown = TRUE, r6 = FALSE)
