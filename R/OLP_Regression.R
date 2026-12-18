@@ -18,7 +18,9 @@
 #' The OLP slope is estimated as the ratio of the standard deviations of the two
 #' methods, `b = s_y / s_x`. The intercept is `a = mean(y) - b * mean(x)`, so the
 #' line passes through the point of means `(mean(x), mean(y))`. This follows
-#' Ludbrook (2012), equation 1.
+#' Ludbrook (2012), equation 1. Because the slope is a ratio of standard
+#' deviations it is always positive, so results are only meaningful when the
+#' two methods are positively associated.
 #'
 #' @references
 #' Ludbrook, J. (2012). A primer for biomedical scientists on how to execute

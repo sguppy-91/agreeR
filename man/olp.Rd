@@ -42,7 +42,9 @@ bootstrap confidence intervals for each parameter estimate
 The OLP slope is estimated as the ratio of the standard deviations of the two
 methods, \code{b = s_y / s_x}. The intercept is \code{a = mean(y) - b * mean(x)}, so the
 line passes through the point of means \verb{(mean(x), mean(y))}. This follows
-Ludbrook (2012), equation 1.
+Ludbrook (2012), equation 1. Because the slope is a ratio of standard
+deviations it is always positive, so results are only meaningful when the
+two methods are positively associated.
 }
 \examples{
 set.seed(123)

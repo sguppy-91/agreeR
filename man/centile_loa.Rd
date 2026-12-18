@@ -46,7 +46,7 @@ in which case \code{ci_type = "perc"} may be a safer choice.
 Measurements must be paired, with a single measurement per participant per method.
 }
 \references{
-Bland, J. M., & Altman, D. G. (1999). Measuring agreement in method comparison studies. Statistical Methods in Medical Research, 8(2), 135–160.
+Bland, J. M., & Altman, D. G. (1999). Measuring agreement in method comparison studies. \emph{Statistical Methods in Medical Research}, \emph{8}(2), 135–160.
 }
 \seealso{
 \code{\link[=ba_loa]{ba_loa()}} for Bland-Altman 95\% limits of agreement; \code{\link[=olp]{olp()}} for ordinary least products regression; \code{\link[=equiv_test]{equiv_test()}} for two one-sided tests of equivalence.
